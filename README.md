@@ -25,6 +25,7 @@ The pattern needs durable per-unit state, waits on thousands of external jobs, t
 ```
 pom.xml           parent + aggregator (Java and dependency versions for all modules)
 batch-common/     workflow and update IDs, task queues, search-attribute keys (no Spring)
+batch-worker/     Spring Boot Temporal worker (no business logic)
 mock-services/    mock catalog, Extract and Transform services, audit store and stats (H2)
 ops/              search-attribute registration
 docs/             design spec
@@ -50,13 +51,19 @@ ops/register-search-attributes.sh
 # 4. Start the mock downstream services (port 8090) in their own terminal
 java -jar mock-services/target/mock-services-0.1.0-SNAPSHOT.jar
 curl -s localhost:8090/mock/health
+
+# 5. Check that the worker connects (logs "Connected to Temporal")
+java -jar batch-worker/target/batch-worker-0.1.0-SNAPSHOT.jar
 ```
 
 The mocks' H2 data is at http://localhost:8090/h2-console (JDBC URL `jdbc:h2:mem:batch`, user `sa`, no password).
 
 ### Temporal Cloud
 
-Local runs ignore any exported `TEMPORAL_*` variables. To register the search attributes on a Cloud namespace, export the variables in [.env.example](.env.example), then run `ops/register-search-attributes.sh cloud`. It needs the [Temporal CLI Cloud extension](https://docs.temporal.io/cli/setup-cli#install-the-temporal-cloud-extension) and namespace-admin rights.
+Local runs ignore any exported `TEMPORAL_*` variables. For Cloud, export the variables in [.env.example](.env.example), then:
+
+- worker: `--spring.profiles.active=cloud`
+- search attributes: `ops/register-search-attributes.sh cloud` (needs the [Temporal CLI Cloud extension](https://docs.temporal.io/cli/setup-cli#install-the-temporal-cloud-extension) and namespace-admin rights)
 
 ## Contributing
 

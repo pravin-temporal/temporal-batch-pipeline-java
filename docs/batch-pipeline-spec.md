@@ -131,6 +131,11 @@ The pattern relies on these properties. The mocks implement all of them. Before 
 | Duplicate protection | Workflow ID `batch-{batchId}`. Conflict policy `USE_EXISTING`. Reuse policy `ALLOW_DUPLICATE_FAILED_ONLY`. Fixed Update IDs per scheduler job. | Covers scheduler reruns of both jobs (FR10). |
 | Operator actions | Workflow **Update** `operatorAction` with a validator. | Synchronous accept/reject with a result; signals can't do that. |
 
+### 5.2 Spring Boot decision
+- **Worker → Spring Boot 4.x (Spring Framework 7) + `temporal-spring-boot-starter`.** Auto-discovery of `@WorkflowImpl` / `@ActivityImpl`, YAML-driven connection and worker config (including Temporal Cloud API key / mTLS), dependency injection in activities, and a test-server option.
+- **Mock services → Spring Boot 4.x Web MVC**, as a separate process like real services.
+- **Rule:** workflow implementations are **not** Spring beans. Configuration reaches workflows only through their input.
+
 ---
 
 ## 6. High-level design
@@ -366,7 +371,7 @@ Fault injection (config, `X-Mock-*` headers, or at runtime via `PUT /mock/faults
 ## 9. Configuration and deployment
 
 ### 9.1 Worker configuration
-The worker's `application.yml` targets the local dev server and never reads `TEMPORAL_*`; profile `cloud` (`application-cloud.yml`) reads the address, namespace and API key from env vars. It declares both task queues with their slot counts and virtual threads on `batch-external-io`.
+The worker's [`application.yml`](../batch-worker/src/main/resources/application.yml) targets the local dev server and never reads `TEMPORAL_*`; profile `cloud` ([`application-cloud.yml`](../batch-worker/src/main/resources/application-cloud.yml)) reads the address, namespace and API key from env vars. It declares both task queues with their slot counts and virtual threads on `batch-external-io`.
 - **Long-poll slots:** every open partition holds one `pollJobStatuses` slot for up to `pollMaxWait`. The external-io worker needs at least (open partitions + submit headroom) activity slots across replicas, otherwise polls queue up and hand-off stalls (NFR2). Use virtual threads for the activity worker so 1,000+ blocking slots don't need 1,000+ platform threads.
 
 ### 9.2 Temporal Cloud
