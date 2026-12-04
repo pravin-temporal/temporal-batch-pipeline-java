@@ -1,0 +1,60 @@
+# --- Build output ---
+target/
+build/
+out/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# --- IDEs ---
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Logs and local runtime data ---
+*.log
+logs/
+# H2 file databases used by mock-services
+*.mv.db
+*.trace.db
+# Temporal dev server persisted state (temporal server start-dev --db-filename ...)
+*.sqlite
+temporal-dev*.db
+
+# --- Perf harness output (cli perf) ---
+perf-reports/
+
+# --- Secrets and local config (Temporal Cloud API keys, mTLS certs) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+temporal.toml
+application-local-secrets.yml
+
+# --- Claude Code local settings ---
+.claude/settings.local.json
+
+# --- Private notes (customer-specific material; never commit) ---
+private/

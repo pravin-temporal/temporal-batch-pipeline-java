@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: mock-services
+  datasource:
+    url: jdbc:h2:mem:batch;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  mvc:
+    apiversion:            # Spring Framework 7 API versioning: clients send "API-Version: 1"
+      use:
+        header: API-Version
+      default: 1           # requests without the header get version 1
+  threads:
+    virtual:
+      enabled: true        # submit/status calls arrive in bursts of hundreds
+  h2:
+    console:
+      enabled: true        # http://localhost:8090/h2-console (JDBC URL above, user sa)
+
+server:
+  port: ${MOCK_PORT:8090}

@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.sh    text eol=lf
+mvnw    text eol=lf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+
+*.jar   binary
+*.png   binary
+*.jpg   binary
+
+# Captured workflow histories for replay tests: keep byte-exact, no diffs in PRs
+**/src/test/resources/histories/*.json  -diff linguist-generated
