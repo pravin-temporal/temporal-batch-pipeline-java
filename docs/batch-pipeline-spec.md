@@ -374,6 +374,23 @@ The worker's `application.yml` targets the local dev server and never reads `TEM
 - Worker ↔ Temporal round trips sit on the critical path of every unit hand-off. Put workers in or near the namespace's cloud region, and measure latency before a perf run.
 - No payload codec (A10): search-attribute values and inputs are visible to anyone with namespace access.
 
+### 9.3 Search attributes
+
+| Name | Type | On |
+|---|---|---|
+| `BatchBusinessDate` (yyyy-MM-dd), `BatchStage`, `BatchSlaStatus` | Keyword | parent |
+| `PartitionUnitsFailed` | Int | child |
+
+Identity needs no custom attributes: the parent is `WorkflowId = 'batch-{batchId}'`, and the built-in `RootWorkflowId` (server 1.24+) links every child, retry child and future slice level to it. Keep the custom set small; namespaces cap how many you can register.
+
+Register them with `ops/register-search-attributes.sh` (`… cloud` for Temporal Cloud, which needs the Temporal CLI Cloud extension).
+
+Triage queries:
+- `RootWorkflowId='batch-B20260915' AND PartitionUnitsFailed > 0` (failing partitions of one batch)
+- `BatchBusinessDate='2026-09-14'` (every batch for an as-of date; `BETWEEN` works for ranges)
+- `BatchStage='AWAITING_OPERATOR'`
+- `BatchSlaStatus IN ('AT_RISK','BREACHED')`
+
 ---
 
 ## 10. Capacity, limits and perf harness

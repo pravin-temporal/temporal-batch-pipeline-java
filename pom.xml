@@ -19,13 +19,27 @@
   <description>Keyed batch pipeline orchestrated with Temporal (Java SDK)</description>
 
   <modules>
+    <module>batch-common</module>
     <module>mock-services</module>
   </modules>
 
   <properties>
     <java.version>21</java.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <temporal.version>1.41.1</temporal.version>
   </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>io.temporal</groupId>
+        <artifactId>temporal-bom</artifactId>
+        <version>${temporal.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
 
   <!-- On every module's test classpath so the agent path below always resolves. -->
   <dependencies>

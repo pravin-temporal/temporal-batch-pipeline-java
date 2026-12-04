@@ -11,6 +11,8 @@
 #          TEMPORAL_* env vars are deliberately ignored so exported Cloud credentials are never used.
 #   cloud: TEMPORAL_NAMESPACE (<ns>.<accountId>), plus TEMPORAL_API_KEY or a prior `temporal cloud login`.
 #          The key's user or service account needs namespace-admin rights.
+#
+# Keep this list in sync with BatchSearchAttributes.java (a unit test checks it).
 set -euo pipefail
 
 SEARCH_ATTRIBUTES=(

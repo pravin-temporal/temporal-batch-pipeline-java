@@ -24,6 +24,7 @@ The pattern needs durable per-unit state, waits on thousands of external jobs, t
 
 ```
 pom.xml           parent + aggregator (Java and dependency versions for all modules)
+batch-common/     workflow and update IDs, task queues, search-attribute keys (no Spring)
 mock-services/    mock catalog, Extract and Transform services, audit store and stats (H2)
 ops/              search-attribute registration
 docs/             design spec
